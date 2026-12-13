@@ -482,12 +482,17 @@ async function callOpenAICompatibleWithTools(
     for (let i = 0; i < maxLoops; i++) {
         debugLogs.push(`[OAI-LOOP ${i}] ${config.provider}`);
 
+        const reqHeaders: Record<string, string> = {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${config.apiKey}`
+        };
+        if (chatUrl.includes('opencode.ai')) {
+            reqHeaders['x-opencode-session'] = 'woox-session-1';
+        }
+
         const res = await fetch(chatUrl, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${config.apiKey}`
-            },
+            headers: reqHeaders,
             body: JSON.stringify(requestBody)
         });
 
